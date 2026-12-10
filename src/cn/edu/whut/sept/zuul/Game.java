@@ -1,21 +1,18 @@
+package cn.edu.whut.sept.zuul;
+
 /**
- * 该类是“World-of-Zuul”应用程序的主类。
- * 《World of Zuul》是一款简单的文本冒险游戏。用户可以在一些房间组成的迷宫中探险。
- * 你们可以通过扩展该游戏的功能使它更有趣!.
+ * 游戏主类。负责建好地图、读用户输入、执行命令，一直循环到玩家退出。
  *
- * 如果想开始执行这个游戏，用户需要创建Game类的一个实例并调用“play”方法。
- *
- * Game类的实例将创建并初始化所有其他类:它创建所有房间，并将它们连接成迷宫；它创建解析器
- * 接收用户输入，并将用户输入转换成命令后开始运行游戏。
- *
- * @author  Michael Kölling and David J. Barnes
+ * @author Michael Kölling and David J. Barnes
+ * @author 张衡（补充标注）
  * @version 1.0
  */
-package cn.edu.whut.sept.zuul;
 
 public class Game
 {
+    /** 命令解析器，把用户敲的一行变成命令 */
     private Parser parser;
+    /** 玩家现在在哪个房间 */
     private Room currentRoom;
 
     /**
@@ -134,6 +131,7 @@ public class Game
 
     /**
      * 执行go指令，向房间的指定方向出口移动，如果该出口连接了另一个房间，则会进入该房间，
+     * @param command 用户输入的命令，第二个词是方向
      * 否则打印输出错误提示信息.
      */
     private void goRoom(Command command)
