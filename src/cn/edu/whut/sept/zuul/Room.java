@@ -2,6 +2,8 @@ package cn.edu.whut.sept.zuul;
 
 import java.util.Set;
 import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 地图上的一个房间，存房间描述和各方向的出口。
@@ -15,6 +17,8 @@ public class Room
     private String description;
     /** 出口表，方向名对应隔壁的房间 */
     private HashMap<String, Room> exits;
+    /** 房间里放的物品 */
+    private List<Item> items = new ArrayList<>();
 
     /**
      * 建一个房间，一开始没有出口。
@@ -36,6 +40,26 @@ public class Room
     public void setExit(String direction, Room neighbor)
     {
         exits.put(direction, neighbor);
+    }
+
+    /**
+     * 往房间里放一件物品。
+     *
+     * @param item 要放的物品
+     */
+    public void addItem(Item item)
+    {
+        items.add(item);
+    }
+
+    /**
+     * 取房间里的所有物品。
+     *
+     * @return 物品列表，可能为空
+     */
+    public List<Item> getItems()
+    {
+        return items;
     }
 
     /**

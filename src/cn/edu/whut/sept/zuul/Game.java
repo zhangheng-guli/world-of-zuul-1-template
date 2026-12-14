@@ -46,6 +46,7 @@ public class Game
         });
         handlers.put("go", this::goRoom);
         handlers.put("back", this::goBack);
+        handlers.put("look", this::look);
         handlers.put("quit", this::quit);
     }
 
@@ -72,6 +73,12 @@ public class Game
         lab.setExit("north", outside);
         lab.setExit("east", office);
         office.setExit("west", lab);
+
+        lab.addItem(new Item("a laptop", 3));
+        lab.addItem(new Item("a keyboard", 1));
+        office.addItem(new Item("a coffee mug", 1));
+        pub.addItem(new Item("a bottle of beer", 2));
+        theater.addItem(new Item("a chair", 5));
 
         currentRoom = outside;
     }
@@ -181,6 +188,30 @@ public class Game
         }
         currentRoom = history.pop();
         System.out.println(currentRoom.getLongDescription());
+        return false;
+    }
+
+    /**
+     * 查看当前房间和房间里的物品。
+     *
+     * @param command 用户输入的命令
+     * @return 游戏是否结束，这里固定false
+     */
+    private boolean look(Command command)
+    {
+        if(command.hasSecondWord()) {
+            System.out.println("Look what?");
+            return false;
+        }
+        System.out.println(currentRoom.getLongDescription());
+        if(currentRoom.getItems().isEmpty()) {
+            System.out.println("There is nothing here.");
+            return false;
+        }
+        System.out.println("You can see:");
+        for(Item item : currentRoom.getItems()) {
+            System.out.println("  " + item);
+        }
         return false;
     }
 
