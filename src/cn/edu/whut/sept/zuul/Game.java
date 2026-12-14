@@ -1,5 +1,7 @@
 package cn.edu.whut.sept.zuul;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -18,6 +20,9 @@ public class Game
     private Room currentRoom;
     /** 命令词和处理方法的对照表 */
     private Map<String, CommandHandler> handlers;
+    /** 走过的房间，back 用 */
+    private Deque<Room> history = new ArrayDeque<>();
+
 
     /**
      * 创建游戏并初始化内部数据和解析器。
@@ -40,6 +45,7 @@ public class Game
             return false;
         });
         handlers.put("go", this::goRoom);
+        handlers.put("back", this::goBack);
         handlers.put("quit", this::quit);
     }
 
@@ -150,9 +156,31 @@ public class Game
             System.out.println("There is no door!");
         }
         else {
+            history.push(currentRoom);
             currentRoom = nextRoom;
             System.out.println(currentRoom.getLongDescription());
         }
+        return false;
+    }
+
+    /**
+     * 退回到上一个房间。
+     *
+     * @param command 用户输入的命令
+     * @return 游戏是否结束，这里固定 false
+     */
+    private boolean goBack(Command command)
+    {
+        if(command.hasSecondWord()) {
+            System.out.println("Back what?");
+            return false;
+        }
+        if(history.isEmpty()) {
+            System.out.println("You are already at the start.");
+            return false;
+        }
+        currentRoom = history.pop();
+        System.out.println(currentRoom.getLongDescription());
         return false;
     }
 
