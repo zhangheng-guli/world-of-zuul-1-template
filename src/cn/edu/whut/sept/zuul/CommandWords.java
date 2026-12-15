@@ -9,7 +9,7 @@ public class CommandWords
 {
     /** 合法命令词表，以后加新命令得在这里补一条 */
     private static final String[] validCommands = {
-            "go", "quit", "help","back","look"
+            "go", "quit", "help", "back", "look", "take", "drop", "items"
     };
 
     /**

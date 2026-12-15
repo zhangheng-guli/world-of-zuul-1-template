@@ -63,6 +63,44 @@ public class Room
     }
 
     /**
+     * 从房间里拿走一件物品。
+     *
+     * @param item 要拿走的物品
+     */
+    public void removeItem(Item item)
+    {
+        items.remove(item);
+    }
+
+    /**
+     * 按名字找房间里的物品。
+     *
+     * @param name 物品名
+     * @return 找到的物品，没有返回 null
+     */
+    public Item findItem(String name)
+    {
+        for(Item item : items) {
+            if(item.getDescription().equals(name)) {
+                return item;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return 房间内物品总重量
+     */
+    public int getTotalWeight()
+    {
+        int total = 0;
+        for(Item item : items) {
+            total += item.getWeight();
+        }
+        return total;
+    }
+
+    /**
      * 取房间的简短描述。
      *
      * @return 房间描述
